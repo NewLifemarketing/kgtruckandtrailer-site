@@ -5,7 +5,6 @@ import { BRAND, EMAIL } from '@/data/site'
 
 export const metadata: Metadata = pageMeta({ title: 'Privacy Policy', description: `How ${BRAND} in Thunder Bay collects, uses and protects the information you send us through this website, the phone and email.`, path: '/privacy' })
 
-// DRAFT: generic policy. Client to review before launch.
 export default function PrivacyPage() {
   return (
     <>

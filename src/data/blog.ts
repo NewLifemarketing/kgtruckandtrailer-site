@@ -11,7 +11,6 @@ export type Post = {
   related: string[] // service slugs
 }
 
-// DRAFT articles for client review.
 export const POSTS: Post[] = [
   {
     slug: 'what-to-do-when-your-truck-breaks-down-on-highway-17',

@@ -16,7 +16,6 @@ const VALUES = [
   ['Respect the schedule', 'Your truck is how you get paid. We work to get it moving.'],
 ]
 
-// DRAFT: story, founding year and team details to be filled in with the client.
 export default function AboutPage() {
   return (
     <>

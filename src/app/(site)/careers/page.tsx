@@ -8,7 +8,6 @@ import { BRAND, EMAIL } from '@/data/site'
 
 export const metadata: Metadata = pageMeta({ title: 'Heavy Duty Technician Jobs in Thunder Bay', description: `Licensed heavy-duty technicians, 310T truck and coach techs and apprentices: build your career with ${BRAND} in Thunder Bay, Ontario.`, path: '/careers' })
 
-// DRAFT: confirm the client is hiring and which roles before launch.
 const ROLES = [
   ['Licensed Truck & Coach Technician (310T)', 'Diagnostics and repair on highway tractors, trailers and vocational trucks.'],
   ['Apprentices', 'Registered apprentices who want to learn on real northern iron.'],
