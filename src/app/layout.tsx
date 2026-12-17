@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Barlow, Big_Shoulders } from 'next/font/google'
 import './globals.css'
+import { AdsTracking } from '@/components/AdsTracking'
 import { BRAND_SHORT, SITE_URL } from '@/data/site'
 import { INDEXABLE, pageMeta } from '@/lib/seo'
 
@@ -28,7 +29,7 @@ export const viewport: Viewport = { themeColor: '#0b0e12' }
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-CA" className={`${display.variable} ${sans.variable}`}>
-      <body>{children}</body>
+      <body>{children}<AdsTracking /></body>
     </html>
   )
 }
