@@ -2,7 +2,7 @@ import { Clock, Mail, MapPin } from 'lucide-react'
 import Link from 'next/link'
 import { Logo } from '@/components/Logo'
 import { AREAS, CORRIDORS } from '@/data/areas'
-import { ADDRESS, BRAND, EMAIL, HOURS, MAP_QUERY, NAV_SERVICES, PHONE, PHONE_HREF, TAGLINE } from '@/data/site'
+import { ADDRESS, BRAND, EMAILS, HOURS, MAP_QUERY, NAV_SERVICES, PHONE, PHONE_HREF, TAGLINE } from '@/data/site'
 
 const h = 'font-display text-lg font-extrabold uppercase tracking-wider text-kg'
 const a = 'block py-1 text-white/70 hover:text-white'
@@ -20,7 +20,7 @@ export function Footer() {
             <span className="font-display text-3xl font-black">{PHONE}</span>
           </a>
           <ul className="mt-5 space-y-2 text-white/80">
-            <li><a href={`mailto:${EMAIL}`} className="flex items-center gap-2 hover:text-kg"><Mail size={16} aria-hidden />{EMAIL}</a></li>
+            {EMAILS.map((e) => (<li key={e}><a href={`mailto:${e}`} className="flex items-center gap-2 hover:text-kg"><Mail size={16} aria-hidden />{e}</a></li>))}
             <li className="flex items-start gap-2"><MapPin size={16} className="mt-1 shrink-0" aria-hidden />{ADDRESS}</li>
             {HOURS.map(([k, v]) => (<li key={k} className="flex items-start gap-2"><Clock size={16} className="mt-1 shrink-0" aria-hidden /><span><b className="text-white">{k}:</b> {v}</span></li>))}
           </ul>

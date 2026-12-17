@@ -9,7 +9,7 @@ export const PHONE_E164 = '+1-807-623-4994'
 export const PHONE_HREF = 'tel:+18076234994'
 // IndexNow key (public by design; the matching file is public/<key>.txt). Used by scripts/indexnow.mjs.
 export const INDEXNOW_KEY = '9f5d619ecdaf2fc033dfa619c1d91772'
-export const EMAIL = 'service@kgtruckandtrailer.ca'
+export const EMAILS = ['lynetta@kgtruckandtrailer.ca', 'lara@kgtruckandtrailer.ca']
 export const CITY = 'Thunder Bay'
 export const STREET = '2100 Mountdale Rd'
 export const ADDRESS = `${STREET}, Thunder Bay, ON`

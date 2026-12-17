@@ -4,7 +4,7 @@ import { pageMeta } from '@/lib/seo'
 import { STOCK } from '@/data/media'
 import { QuoteForm } from '@/components/QuoteForm'
 import { FaqList, JsonLd, PageHero, breadcrumbLd } from '@/components/ui'
-import { ADDRESS, EMAIL, GENERAL_FAQS, HOURS, MAP_QUERY, PHONE, PHONE_HREF } from '@/data/site'
+import { ADDRESS, EMAILS, GENERAL_FAQS, HOURS, MAP_QUERY, PHONE, PHONE_HREF } from '@/data/site'
 
 export const metadata: Metadata = pageMeta({ title: 'Contact Us | 24/7 Heavy Duty Repair, Thunder Bay', description: `Call ${PHONE} for 24/7 truck roadside, or book truck and trailer repair at 2100 Mountdale Rd, Thunder Bay, Ontario.`, path: '/contact' })
 
@@ -21,7 +21,7 @@ export default function ContactPage() {
               <div className="p-7"><p className="flex items-center gap-2 font-display text-sm font-black uppercase tracking-[.2em] text-kg-dark"><Siren size={16} aria-hidden />24/7 emergency roadside</p><p className="mt-1 font-display text-6xl font-black">{PHONE}</p><p className="mt-2 text-white/70">Answered by a person, day and night, 365 days a year.</p></div>
             </a>
             <div className="grid gap-5 sm:grid-cols-2">
-              <div className="rounded-md border border-line bg-white p-6"><Mail className="text-kg-dark" aria-hidden /><p className="mt-2 font-display text-xl font-extrabold uppercase">Email</p><a href={`mailto:${EMAIL}`} className="font-semibold hover:text-kg-dark">{EMAIL}</a></div>
+              <div className="rounded-md border border-line bg-white p-6"><Mail className="text-kg-dark" aria-hidden /><p className="mt-2 font-display text-xl font-extrabold uppercase">Email</p>{EMAILS.map((e) => (<a key={e} href={`mailto:${e}`} className="block font-semibold hover:text-kg-dark">{e}</a>))}</div>
               <div className="rounded-md border border-line bg-white p-6"><MapPin className="text-kg-dark" aria-hidden /><p className="mt-2 font-display text-xl font-extrabold uppercase">Shop</p><p className="font-semibold">{ADDRESS}</p></div>
             </div>
             <div className="rounded-md border border-line bg-white p-6">

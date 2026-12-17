@@ -4,7 +4,7 @@ import { JsonLd } from '@/components/ui'
 import { AREAS } from '@/data/areas'
 import { STOCK } from '@/data/media'
 import { SERVICES } from '@/data/services'
-import { BRAND, BRAND_SHORT, EMAIL, MAP_QUERY, PHONE_E164, SITE_URL, SOCIAL, STREET, TECH_COUNT } from '@/data/site'
+import { BRAND, BRAND_SHORT, EMAILS, MAP_QUERY, PHONE_E164, SITE_URL, SOCIAL, STREET, TECH_COUNT } from '@/data/site'
 
 const BUSINESS_ID = `${SITE_URL}/#business`
 
@@ -18,7 +18,7 @@ const business = {
   slogan: 'Broke down? We roll 24/7.',
   url: SITE_URL,
   telephone: PHONE_E164,
-  email: EMAIL,
+  email: EMAILS,
   logo: `${SITE_URL}/brand/kg-icon-512.png`,
   image: [`${SITE_URL}/og.png`, `${SITE_URL}${STOCK.kenworthBlue.src}`],
   address: { '@type': 'PostalAddress', streetAddress: STREET, addressLocality: 'Thunder Bay', addressRegion: 'ON', addressCountry: 'CA' },

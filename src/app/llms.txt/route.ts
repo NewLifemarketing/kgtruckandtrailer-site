@@ -1,7 +1,7 @@
 import { ALL_AREAS } from '@/data/areas'
 import { POSTS } from '@/data/blog'
 import { SERVICES } from '@/data/services'
-import { ADDRESS, BRAND, EMAIL, HOURS, PHONE, SITE_URL, TECH_COUNT } from '@/data/site'
+import { ADDRESS, BRAND, EMAILS, HOURS, PHONE, SITE_URL, TECH_COUNT } from '@/data/site'
 
 export const dynamic = 'force-static'
 
@@ -13,7 +13,7 @@ export function GET() {
 
 - Phone (24/7 emergency line): ${PHONE}
 - Address: ${ADDRESS}
-- Email: ${EMAIL}
+- Email: ${EMAILS.join(', ')}
 ${HOURS.map(([k, v]) => `- ${k}: ${v}`).join('\n')}
 - Makes: Freightliner, Peterbilt, Kenworth, Volvo, Mack, International, Western Star
 - Customers: owner-operators, trucking fleets and long-haul carriers, logging, mining and construction truck fleets

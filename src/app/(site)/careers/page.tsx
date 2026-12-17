@@ -4,7 +4,7 @@ import { pageMeta } from '@/lib/seo'
 import { STOCK } from '@/data/media'
 import { CtaBand } from '@/components/Sections'
 import { JsonLd, PageHero, SectionHead, breadcrumbLd } from '@/components/ui'
-import { BRAND, EMAIL } from '@/data/site'
+import { BRAND, EMAILS } from '@/data/site'
 
 export const metadata: Metadata = pageMeta({ title: 'Heavy Duty Technician Jobs in Thunder Bay', description: `Licensed heavy-duty technicians, 310T truck and coach techs and apprentices: build your career with ${BRAND} in Thunder Bay, Ontario.`, path: '/careers' })
 
@@ -24,7 +24,7 @@ export default function CareersPage() {
           <ul className="mt-8 grid gap-4 md:grid-cols-3">{ROLES.map(([t, d]) => (<li key={t} className="rounded-md border border-line bg-white p-6"><Wrench className="text-kg-dark" aria-hidden /><h3 className="mt-3 font-display text-2xl font-extrabold uppercase leading-tight">{t}</h3><p className="mt-2 text-muted">{d}</p></li>))}</ul>
           <div className="on-dark band-ink mt-10 flex flex-col items-start justify-between gap-4 rounded-md p-8 sm:flex-row sm:items-center">
             <div><h2 className="text-4xl font-black">Send us your resume</h2><p className="mt-1 text-white/75">Include your licences, experience and the kind of work you like best.</p></div>
-            <a href={`mailto:${EMAIL}?subject=${encodeURIComponent('Application: technician')}`} className="btn btn-kg"><Mail size={18} aria-hidden />{EMAIL}</a>
+            <div className="flex w-full flex-col gap-3 sm:w-auto">{EMAILS.map((e) => (<a key={e} href={`mailto:${e}?subject=${encodeURIComponent('Application: technician')}`} className="btn btn-kg max-sm:!px-2 max-sm:!text-[.95rem] max-sm:!tracking-normal"><Mail size={18} className="shrink-0" aria-hidden />{e}</a>))}</div>
           </div>
         </div>
       </section>
