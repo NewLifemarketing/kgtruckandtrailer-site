@@ -6,7 +6,7 @@ import { QuoteForm } from '@/components/QuoteForm'
 import { FaqList, JsonLd, PageHero, breadcrumbLd } from '@/components/ui'
 import { ADDRESS, EMAILS, GENERAL_FAQS, HOURS, MAP_QUERY, PHONE, PHONE_HREF } from '@/data/site'
 
-export const metadata: Metadata = pageMeta({ title: 'Contact Us | 24/7 Heavy Duty Repair, Thunder Bay', description: `Call ${PHONE} for 24/7 truck roadside, or book truck and trailer repair at 2100 Mountdale Rd, Thunder Bay, Ontario.`, path: '/contact' })
+export const metadata: Metadata = pageMeta({ title: 'Contact Us | 24/7 Heavy Duty Repair, Thunder Bay', description: `Call ${PHONE} for 24/7 truck roadside, or book truck and trailer repair at 2100 Mountdale Ave, Thunder Bay, Ontario.`, path: '/contact' })
 
 export default function ContactPage() {
   return (

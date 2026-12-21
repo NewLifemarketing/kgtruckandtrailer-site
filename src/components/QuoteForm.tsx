@@ -1,6 +1,7 @@
 import { Siren } from 'lucide-react'
 import Script from 'next/script'
 import { PHONE, PHONE_HREF } from '@/data/site'
+import { GhlFormFrame } from './GhlFormFrame'
 
 // GoHighLevel "Request Service" form. Every submission goes straight to GHL; nothing is sent anywhere else.
 // Same embed on every page. The form is 927px tall; form_embed.js resizes the iframe if that changes.
@@ -19,25 +20,7 @@ export function QuoteForm({ title = 'Request service' }: { title?: string }) {
         </a>
       </div>
       <div className="px-2 pb-2 sm:px-3 sm:pb-3">
-        <iframe
-          src={`https://api.leadconnectorhq.com/widget/form/${GHL_FORM_ID}`}
-          style={{ width: '100%', height: GHL_FORM_HEIGHT, border: 'none', borderRadius: 8 }}
-          id={`inline-${GHL_FORM_ID}`}
-          data-layout="{'id':'INLINE'}"
-          data-trigger-type="alwaysShow"
-          data-trigger-value=""
-          data-activation-type="alwaysActivated"
-          data-activation-value=""
-          data-deactivation-type="neverDeactivate"
-          data-deactivation-value=""
-          data-form-name="Request Service"
-          data-height={GHL_FORM_HEIGHT}
-          data-layout-iframe-id={`inline-${GHL_FORM_ID}`}
-          data-form-id={GHL_FORM_ID}
-          data-cookie-consent="true"
-          data-cookie-consent-provider="auto"
-          title="Request Service"
-        />
+        <GhlFormFrame formId={GHL_FORM_ID} height={GHL_FORM_HEIGHT} />
       </div>
       <Script src="https://link.msgsndr.com/js/form_embed.js" strategy="afterInteractive" />
     </div>

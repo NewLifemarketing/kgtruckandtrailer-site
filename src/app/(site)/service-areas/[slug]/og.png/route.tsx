@@ -10,7 +10,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ slug: stri
   const a = getArea(slug)!
   const corridor = a.kind === 'corridor'
   return ogCard({
-    eyebrow: corridor ? `24/7 roadside · ${a.region}` : a.kind === 'home' ? 'Home base · 2100 Mountdale Rd' : `${a.highway} · ~${a.km} km from Thunder Bay`,
+    eyebrow: corridor ? `24/7 roadside · ${a.region}` : a.kind === 'home' ? 'Home base · 2100 Mountdale Ave' : `${a.highway} · ~${a.km} km from Thunder Bay`,
     title: corridor ? `${a.name} truck roadside` : a.kind === 'home' ? 'Truck & heavy-duty mechanic in Thunder Bay' : `Truck repair & mechanic in ${a.name}`,
     photoSrc: areaPhoto(slug).src,
   })

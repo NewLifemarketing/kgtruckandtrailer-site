@@ -20,7 +20,7 @@ const area = (slug: string, name: string, kind: AreaKind, region: string, highwa
 // Distances are approximate highway kilometres from Thunder Bay.
 export const AREAS: Area[] = [
   area('thunder-bay', 'Thunder Bay', 'home', 'Home base', 'Hwy 11/17 & 61', 0, 48.38, -89.25,
-    'Home base. Our shop is at 2100 Mountdale Rd. Shop service, mobile yard service and 24/7 roadside right across the city, from the north side industrial parks to the south core and the Harbour Expressway.',
+    'Home base. Our shop is at 2100 Mountdale Ave. Shop service, mobile yard service and 24/7 roadside right across the city, from the north side industrial parks to the south core and the Harbour Expressway.',
     ['Thunder Bay is the freight crossroads of Northwestern Ontario. Every truck on the Trans-Canada between Manitoba and Sault Ste. Marie passes through here, alongside local fleets, port and rail traffic, and the logging, mining and construction trucks that serve the region’s mines and forests.',
       'As truck and heavy-duty mechanics in Thunder Bay, we offer shop repairs, mobile service in your yard and emergency roadside on the Harbour Expressway, the Thunder Bay Expressway, Highway 61 and every industrial park in between. Because we are local, city calls are usually our fastest response.']),
   area('shuniah', 'Shuniah', 'nearby', 'Thunder Bay District', 'Hwy 11/17 east', 25, 48.47, -88.93,

@@ -4,7 +4,7 @@ import { JsonLd } from '@/components/ui'
 import { AREAS } from '@/data/areas'
 import { STOCK } from '@/data/media'
 import { SERVICES } from '@/data/services'
-import { BRAND, BRAND_SHORT, EMAILS, MAP_QUERY, PHONE_E164, SITE_URL, SOCIAL, STREET, TECH_COUNT } from '@/data/site'
+import { BRAND, BRAND_SHORT, EMAILS, MAP_QUERY, PHONE_E164, POSTAL_CODE, SITE_URL, SOCIAL, STREET, TECH_COUNT } from '@/data/site'
 
 const BUSINESS_ID = `${SITE_URL}/#business`
 
@@ -21,7 +21,7 @@ const business = {
   email: EMAILS,
   logo: `${SITE_URL}/brand/kg-icon-512.png`,
   image: [`${SITE_URL}/og.png`, `${SITE_URL}${STOCK.kenworthBlue.src}`],
-  address: { '@type': 'PostalAddress', streetAddress: STREET, addressLocality: 'Thunder Bay', addressRegion: 'ON', addressCountry: 'CA' },
+  address: { '@type': 'PostalAddress', streetAddress: STREET, addressLocality: 'Thunder Bay', addressRegion: 'ON', postalCode: POSTAL_CODE, addressCountry: 'CA' },
   geo: { '@type': 'GeoCoordinates', latitude: 48.38, longitude: -89.25 },
   hasMap: `https://www.google.com/maps/search/?api=1&query=${MAP_QUERY}`,
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' }],

@@ -13,7 +13,7 @@ export const metadata = { alternates: { canonical: '/' } }
 const WAYS = [
   { Icon: Siren, title: 'Roadside', text: 'Broke down on Highway 11, 17 or 61? A licensed tech rolls to you, any hour.', href: '/services/24-7-emergency-roadside', tag: '24/7', photo: STOCK.wreckerNight },
   { Icon: MapPinned, title: 'Mobile', text: 'Service trucks for your yard, job site, camp or the side of the road.', href: '/services/mobile-field-service', tag: 'On site', photo: STOCK.northGravel },
-  { Icon: Warehouse, title: 'Shop', text: 'Bigger jobs, diagnostics and scheduled maintenance at 2100 Mountdale Rd.', href: '/services/heavy-truck-repair', tag: 'Thunder Bay', photo: STOCK.kenworthBlue },
+  { Icon: Warehouse, title: 'Shop', text: 'Bigger jobs, diagnostics and scheduled maintenance at 2100 Mountdale Ave.', href: '/services/heavy-truck-repair', tag: 'Thunder Bay', photo: STOCK.kenworthBlue },
 ]
 
 const WHO = [
@@ -116,7 +116,7 @@ export default function Home() {
         <div className="container-x py-20 sm:py-28">
           <p className="eyebrow">Proudly Thunder Bay</p>
           <h2 id="tb-h" className="mt-2 max-w-3xl text-5xl font-black sm:text-6xl">Local shop. Northern roads. Our home.</h2>
-          <p className="mt-4 max-w-xl text-lg text-white/85">From the grain elevators and the port to the Sleeping Giant and Kakabeka Falls, this is where we live and work. Our shop is at 2100 Mountdale Rd, and our trucks cover the whole Northwest.</p>
+          <p className="mt-4 max-w-xl text-lg text-white/85">From the grain elevators and the port to the Sleeping Giant and Kakabeka Falls, this is where we live and work. Our shop is at 2100 Mountdale Ave, and our trucks cover the whole Northwest.</p>
           <Link href="/service-areas/thunder-bay" className="btn btn-kg mt-8">Thunder Bay service <ArrowRight size={18} aria-hidden /></Link>
         </div>
       </section>
