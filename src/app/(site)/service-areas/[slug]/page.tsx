@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const desc = corridor
       ? `24/7 roadside repair for transport trucks on ${a.name} and nearby winter roads. Licensed heavy-duty mechanics with mobile service trucks. Call ${PHONE}.`
       : home
-        ? `Truck and heavy-duty mechanic in Thunder Bay: truck and trailer repair at 2100 Mountdale Rd, plus 24/7 roadside on highways and winter roads. Call ${PHONE}.`
+        ? `Truck and heavy-duty mechanic in Thunder Bay: truck and trailer repair at 2100 Mountdale Ave, plus 24/7 roadside on highways and winter roads. Call ${PHONE}.`
         : `Truck repair in ${town}, Ontario: a heavy-duty mechanic for trucks and trailers, plus 24/7 roadside on ${a.highway} and winter roads. Call ${PHONE}.`
   return pageMeta({
     ownImage: true,

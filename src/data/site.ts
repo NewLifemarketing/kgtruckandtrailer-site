@@ -11,9 +11,10 @@ export const PHONE_HREF = 'tel:+18076234994'
 export const INDEXNOW_KEY = '9f5d619ecdaf2fc033dfa619c1d91772'
 export const EMAILS = ['lynetta@kgtruckandtrailer.ca', 'lara@kgtruckandtrailer.ca']
 export const CITY = 'Thunder Bay'
-export const STREET = '2100 Mountdale Rd'
-export const ADDRESS = `${STREET}, Thunder Bay, ON`
-export const MAP_QUERY = encodeURIComponent(`2100 Mountdale Rd, Thunder Bay, ON`)
+export const STREET = '2100 Mountdale Ave'
+export const POSTAL_CODE = 'P7E 6S6' // Canada Post, confirmed by Caden 2026-12-21
+export const ADDRESS = `${STREET}, Thunder Bay, ON ${POSTAL_CODE}`
+export const MAP_QUERY = encodeURIComponent(ADDRESS)
 export const TECH_COUNT = 3
 export const HOURS = [
   ['Emergency roadside', '24 hours, 7 days a week'],
