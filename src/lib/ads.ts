@@ -3,6 +3,12 @@ import { PHONE } from '@/data/site'
 // Google Ads conversion tracking, account 551-517-4390 (KG Truck & Trailer).
 export const ADS_ID = 'AW-18641194616'
 
+// Google Analytics 4, property 571449492 ("KG Truck & Trailer - GA4"), created 2026-12-23.
+// It rides the one gtag.js load in AdsTracking rather than pulling a second copy of the
+// library: Google takes any number of `config` calls on the same tag. The property is set
+// to America/Toronto so its days line up with every other client's reporting.
+export const GA_ID = 'G-7Z24EMRXNG'
+
 const FORM_LEAD = `${ADS_ID}/02ZGCLWZ5c4dEPic6LhF` // "Form Lead": the Request Service form was sent
 const WEBSITE_CALLS = `${ADS_ID}/kPTxCLKZ5c4dEPic6LhF` // "Website Calls": 60+ second call to the number on the site
 
