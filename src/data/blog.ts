@@ -8,6 +8,12 @@ export type Post = {
   category: string
   icon: string
   sections: { h?: string; p: string[]; list?: string[] }[]
+  /* Five questions a reader actually asks, matching the house standard the
+   * rest of the estate's blog posts meet. Rendered as its own FAQ section and
+   * emitted as FAQPage JSON-LD, which is what makes it eligible to show as a
+   * rich result. Omit the field and no FAQ section and no FAQPage schema are
+   * produced: an empty FAQ heading is worse than none. */
+  faqs?: { q: string; a: string }[]
   related: string[] // service slugs
 }
 
