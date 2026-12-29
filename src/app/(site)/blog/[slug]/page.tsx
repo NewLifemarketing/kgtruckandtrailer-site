@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { CtaBand } from '@/components/Sections'
 import { Icon, JsonLd, PageHero, breadcrumbLd } from '@/components/ui'
+import { RichText } from '@/components/RichText'
 import { POSTS, getPost } from '@/data/blog'
 import { getService } from '@/data/services'
 import { postPhoto } from '@/data/photos'
@@ -33,9 +34,22 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     about: services.map((s) => ({ '@type': 'Service', name: s.name, url: `${SITE_URL}/services/${s.slug}/` })),
     author: { '@type': 'Organization', name: BRAND, url: SITE_URL }, publisher: { '@id': `${SITE_URL}/#business` }, mainEntityOfPage: `${SITE_URL}/blog/${p.slug}/`,
   }
+  /* Only emitted when the post actually has questions on the page. FAQPage
+   * schema describing an FAQ a reader cannot see is exactly what Google's
+   * structured data guidelines call out, and it is a manual action risk, not
+   * a free rich result. */
+  const faqLd = p.faqs?.length
+    ? {
+      '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'en-CA',
+      mainEntity: p.faqs.map((f) => ({
+        '@type': 'Question', name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1') },
+      })),
+    }
+    : null
   return (
     <>
-      <JsonLd data={[ld, breadcrumbLd([{ name: 'Blog', href: '/blog' }, { name: p.title, href: `/blog/${p.slug}` }])]} />
+      <JsonLd data={[ld, ...(faqLd ? [faqLd] : []), breadcrumbLd([{ name: 'Blog', href: '/blog' }, { name: p.title, href: `/blog/${p.slug}` }])]} />
       <PageHero eyebrow={`${p.category} · ${p.readMins} min read`} title={p.title} intro={p.description} image={postPhoto(p.slug)} crumbs={[{ name: 'Blog', href: '/blog' }, { name: p.category }]} />
       <article className="py-14 sm:py-20">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_20rem]">
@@ -44,10 +58,23 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             {p.sections.map((s, i) => (
               <div key={i}>
                 {s.h && <h2>{s.h}</h2>}
-                {s.p.filter(Boolean).map((t) => (<p key={t}>{t}</p>))}
-                {s.list && <ul>{s.list.map((l) => (<li key={l}>{l}</li>))}</ul>}
+                {s.p.filter(Boolean).map((t) => (<p key={t}><RichText>{t}</RichText></p>))}
+                {s.list && <ul>{s.list.map((l) => (<li key={l}><RichText>{l}</RichText></li>))}</ul>}
               </div>
             ))}
+            {p.faqs && p.faqs.length > 0 && (
+              <div>
+                <h2>Questions we get asked</h2>
+                <dl className="not-prose mt-6 space-y-5">
+                  {p.faqs.map((f) => (
+                    <div key={f.q} className="rounded-md border border-line bg-white p-5">
+                      <dt className="font-display text-lg font-extrabold leading-tight">{f.q}</dt>
+                      <dd className="mt-2 text-base leading-relaxed"><RichText>{f.a}</RichText></dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
           </div>
           <aside className="space-y-5 lg:sticky lg:top-32 lg:self-start">
             <a href={PHONE_HREF} className="on-dark band-ink block overflow-hidden rounded-md">

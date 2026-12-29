@@ -41,7 +41,7 @@ export function breadcrumbLd(items: Crumb[]) {
 export function PageHero({ eyebrow, eyebrowH1, title, intro, crumbs, icon, aside, image, children }: { eyebrow?: string; eyebrowH1?: boolean; title: string; intro?: string; crumbs?: Crumb[]; icon?: string; aside?: React.ReactNode; image?: Photo; children?: React.ReactNode }) {
   return (
     <section className="on-dark band-ink relative isolate overflow-hidden">
-      {image && <Image src={image.src} alt="" fill priority sizes="100vw" className="-z-20 object-cover" style={{ objectPosition: image.pos ?? 'center' }} />}
+      {image && <Image src={image.src} alt={image.alt ?? ''} fill priority sizes="100vw" className="-z-20 object-cover" style={{ objectPosition: image.pos ?? 'center' }} />}
       {image && <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(11,14,18,.94)_0%,rgba(11,14,18,.78)_45%,rgba(11,14,18,.35)_100%)]" />}
       <div className="grid-lines glow-kg absolute inset-0 -z-10" />
       {icon && !image && <Icon name={icon} size={520} className="pointer-events-none absolute -right-24 -top-16 -z-10 text-white/[0.035]" />}
