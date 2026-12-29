@@ -114,6 +114,10 @@ jobs:
             echo "fail=the PR adds no post: no new slug in src/data/blog.ts" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          # Exported so the publish and live-check steps act on the same list
+          # the validation ran against. Recomputing it there would be a second
+          # source of truth, and an empty one iterates over nothing and exits 0.
+          echo "slugs=$(echo $slugs | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
           problems=""
           for s in $slugs; do
             page="out/blog/$s/index.html"
@@ -159,5 +163,68 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
+          SLUGS: ${{ steps.page.outputs.slugs }}
         run: |
           gh pr merge "${{ github.event.pull_request.number }}" --squash --delete-branch
+
+          # MERGING IS NOT PUBLISHING, AND THIS STEP IS THE WHOLE REASON WHY.
+          #
+          # GitHub refuses to start a workflow from an event the default
+          # GITHUB_TOKEN created. The squash above is such an event, so
+          # pages.yml does NOT run on it, and nothing says so: this job goes
+          # green, the PR closes as merged, the post is on main, and the URL
+          # stays 404 until somebody happens to look.
+          #
+          # That is exactly what happened to the first post through this
+          # pipeline on 2026-12-29, and it is the 2026-08-26 failure the
+          # pipeline docs already record: a run exited 0, opened a PR, and the
+          # post never went live.
+          #
+          # So the deploy is asked for explicitly. workflow_dispatch through
+          # the API is not blocked the way the push event is.
+          gh workflow run pages.yml --ref main
+          sleep 10
+          RUN=$(gh run list --workflow pages.yml --branch main --limit 1 --json databaseId --jq '.[0].databaseId')
+          echo "pages deploy: https://github.com/${{ github.repository }}/actions/runs/$RUN"
+          gh run watch "$RUN" --exit-status
+
+      # VERIFY THE OUTCOME, NOT THE STEP.
+      #
+      # A green deploy is a workflow that exited 0. The thing this pipeline
+      # exists to produce is a URL that answers 200 with the post on it, so
+      # that is what gets checked. Pages can take a moment to serve the new
+      # object after the deploy reports success, hence the retries.
+      - name: The post is actually live
+        env:
+          SLUGS: ${{ steps.page.outputs.slugs }}
+        run: |
+          # An empty list would loop zero times and exit 0, which is the shape
+          # of every check in this repo that turned out to be assessing
+          # nothing. The validation step cannot reach here with no slugs, so
+          # an empty one means the wiring broke, not that there is no work.
+          if [ -z "$SLUGS" ]; then
+            echo "::error::no slugs to verify. The validation step passed, so this is broken wiring, not an empty PR."
+            exit 1
+          fi
+          fail=0
+          for slug in $SLUGS; do
+            url="https://kgtruckandtrailer.ca/blog/$slug/"
+            code=000
+            for i in $(seq 1 10); do
+              code=$(curl -s -o /tmp/live.html -w '%{http_code}' "$url")
+              [ "$code" = "200" ] && break
+              sleep 15
+            done
+            if [ "$code" != "200" ]; then
+              echo "::error::$url is $code after the deploy. The post merged and did not go live."
+              fail=1
+              continue
+            fi
+            if grep -qi 'name="robots"[^>]*noindex' /tmp/live.html; then
+              echo "::error::$url is live but carries noindex."
+              fail=1
+              continue
+            fi
+            echo "live: $url"
+          done
+          exit $fail
