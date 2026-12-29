@@ -1,0 +1,163 @@
+# Validate and publish blog PRs from the seo-system pipeline.
+#
+# Every other client in the estate validates a post by reading the HTML file the
+# PR adds. There is no such file here: a post is an object appended to POSTS in
+# src/data/blog.ts, and the HTML exists only after a build.
+#
+# That makes the build itself the strongest gate this repo has. A malformed
+# object, an icon name that does not resolve, a STOCK key that is not there and
+# a related slug with a typo are all TypeScript or render errors, so a post that
+# builds is a post that exists. The checks below are the ones a build cannot
+# make: that the PR touches only what a post may touch, that nothing unfinished
+# was left in the prose, and that the page the build produced is actually the
+# post the PR claims to add.
+#
+#   PASS -> squash-merge and delete the branch. pages.yml then deploys main.
+#   FAIL -> comment the failures and label the PR, left open. Never merged.
+#
+# Nothing in seo-system merges its own pull request. The gate has to be
+# something other than the thing it is gating, which is the whole reason this
+# file lives in the site repo rather than in the pipeline.
+name: auto-publish
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  validate-and-publish:
+    # Only pipeline blog branches. A hand-made PR is reviewed by a person.
+    if: startsWith(github.head_ref, 'blog/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      # ------------------------------------------------------- what changed --
+      # A blog PR may add a post, its photo mapping, a new STOCK entry and the
+      # image file. Nothing else. A post PR that edits a component, a route or
+      # a config file is not a post PR, and auto-merging one is how a pipeline
+      # ships a change nobody reviewed.
+      - name: Only post files may change
+        id: files
+        run: |
+          base="${{ github.event.pull_request.base.sha }}"
+          changed=$(git diff --name-only "$base" HEAD)
+          echo "$changed"
+          bad=$(echo "$changed" | grep -vE '^(src/data/(blog|photos|media)\.ts|public/images/stock/[^/]+)$' || true)
+          if [ -n "$bad" ]; then
+            {
+              echo "fail<<EOF"
+              echo "This PR changes files a blog post may not change:"
+              echo "$bad" | sed 's/^/  /'
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
+          fi
+
+      # ----------------------------------------------------- unfinished work --
+      - name: No unresolved markers
+        id: markers
+        run: |
+          if grep -rn "NEEDS SOURCE\|TODO\|FIXME\|Lorem ipsum" src/data/blog.ts; then
+            echo "fail=a [NEEDS SOURCE], TODO, FIXME or placeholder is still in the post copy" >> "$GITHUB_OUTPUT"
+          fi
+
+      # An em dash is banned in this estate's copy and is the single easiest
+      # thing for a writing model to leave behind.
+      - name: No em dashes in post copy
+        id: dashes
+        run: |
+          if grep -n "—" src/data/blog.ts; then
+            echo "fail=an em dash is in the post copy; use a comma, a colon or a full stop" >> "$GITHUB_OUTPUT"
+          fi
+
+      # ---------------------------------------------------------- the build --
+      - run: pnpm install --frozen-lockfile
+      - name: Build
+        id: build
+        continue-on-error: true
+        env:
+          SITE_INDEXABLE: ${{ vars.SITE_INDEXABLE }}
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
+        run: pnpm build
+
+      # ------------------------------------------- the post reached the site --
+      # Verify the outcome, not the step. A green build is a build that exited
+      # 0; what matters is that the new post has a page, that the page carries
+      # one h1, and that the sitemap the build generated lists it. The post
+      # could be in the array, build cleanly, and still be missing all three if
+      # the slug disagrees with itself somewhere.
+      - name: The new post is on the site
+        id: page
+        if: steps.build.outcome == 'success'
+        run: |
+          base="${{ github.event.pull_request.base.sha }}"
+          slugs=$(git diff "$base" HEAD -- src/data/blog.ts | grep -oP "^\+\s*slug:\s*'\K[^']+" || true)
+          if [ -z "$slugs" ]; then
+            echo "fail=the PR adds no post: no new slug in src/data/blog.ts" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          problems=""
+          for s in $slugs; do
+            page="out/blog/$s/index.html"
+            if [ ! -f "$page" ]; then
+              problems="$problems\n  $s: built with no page at blog/$s/"
+              continue
+            fi
+            h1=$(grep -o "<h1" "$page" | wc -l)
+            [ "$h1" -eq 1 ] || problems="$problems\n  $s: the page has $h1 <h1> elements, it must have exactly 1"
+            grep -q "blog/$s/" out/sitemap.xml || problems="$problems\n  $s: not in the generated sitemap"
+          done
+          if [ -n "$problems" ]; then
+            { echo "fail<<EOF"; printf "The post did not reach the site:%b\n" "$problems"; echo "EOF"; } >> "$GITHUB_OUTPUT"
+          fi
+
+      # -------------------------------------------------------------- verdict --
+      - name: Fail and report
+        if: >-
+          steps.files.outputs.fail != '' || steps.markers.outputs.fail != '' ||
+          steps.dashes.outputs.fail != '' || steps.page.outputs.fail != '' ||
+          steps.build.outcome != 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          F_FILES: ${{ steps.files.outputs.fail }}
+          F_MARK: ${{ steps.markers.outputs.fail }}
+          F_DASH: ${{ steps.dashes.outputs.fail }}
+          F_PAGE: ${{ steps.page.outputs.fail }}
+          BUILD: ${{ steps.build.outcome }}
+        run: |
+          {
+            echo "**auto-publish refused this post.** It stays open for a person."
+            echo
+            [ "$BUILD" = "success" ] || echo "- the site does not build with this post in it (see the Build step)"
+            [ -z "$F_FILES" ] || { echo; echo '```'; echo "$F_FILES"; echo '```'; }
+            [ -z "$F_MARK" ] || echo "- $F_MARK"
+            [ -z "$F_DASH" ] || echo "- $F_DASH"
+            [ -z "$F_PAGE" ] || { echo; echo '```'; echo "$F_PAGE"; echo '```'; }
+          } > /tmp/body.md
+          gh pr comment "${{ github.event.pull_request.number }}" --body-file /tmp/body.md
+          gh pr edit "${{ github.event.pull_request.number }}" --add-label validation-failed || true
+          exit 1
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr merge "${{ github.event.pull_request.number }}" --squash --delete-branch
